@@ -74,6 +74,40 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+body.app-body {
+  position: relative;
+  isolation: isolate;
+}
+
+body.app-body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at top left, rgba(14,165,233,0.08), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(16,185,129,0.08), transparent 30%),
+    linear-gradient(135deg, rgba(240,249,255,0.22), rgba(255,255,255,0));
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: opacity 180ms ease, backdrop-filter 180ms ease;
+  z-index: 9998;
+}
+
+body.app-body.page-leaving::after {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+body.app-body.page-leaving .sidebar,
+body.app-body.page-leaving .topbar,
+body.app-body.page-leaving .page-content {
+  opacity: 0.82;
+  transform: translateY(6px) scale(0.995);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
 
 /* ---- Animated Background Blobs ---- */
 .bg-blobs {
@@ -87,9 +121,11 @@ body {
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(60px);
   opacity: 0.35;
   animation: blobFloat 15s ease-in-out infinite alternate, blobGlow 4s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
 }
 
 .blob1 {
@@ -130,6 +166,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  contain: paint;
 }
 
 /* ---- Enhanced Animations ---- */
@@ -197,8 +234,8 @@ body {
 /* ---- Glass Card ---- */
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   border: 1.5px solid var(--glass-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
@@ -218,8 +255,8 @@ body {
   align-items: center;
   gap: 8px;
   background: rgba(255,255,255,0.45);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1.5px solid rgba(255,255,255,0.7);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
@@ -308,8 +345,8 @@ body {
 .glass-input {
   width: 100%;
   background: rgba(255,255,255,0.55);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1.5px solid rgba(14,165,233,0.2);
   border-radius: var(--radius-sm);
   padding: 11px 14px 11px 44px;
@@ -337,6 +374,7 @@ body {
 .glass-select {
   width: 100%;
   background: rgba(255,255,255,0.55);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1.5px solid rgba(14,165,233,0.2);
   border-radius: var(--radius-sm);
@@ -415,6 +453,7 @@ body {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: rgba(255,255,255,0.4);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   box-shadow: 0 4px 24px rgba(14,165,233,0.08);
@@ -471,8 +510,8 @@ body {
   position: fixed;
   inset: 0;
   background: rgba(15,23,42,0.35);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -491,6 +530,7 @@ body {
 
 .modal-box {
   background: rgba(255,255,255,0.85);
+  -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   border: 1.5px solid var(--glass-border);
   border-radius: var(--radius-xl);
@@ -554,6 +594,7 @@ body {
 
 .toast {
   background: rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1.5px solid var(--glass-border);
   border-radius: var(--radius-md);
@@ -649,6 +690,36 @@ body {
 @keyframes pageIn {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bg-blobs,
+  .blob,
+  .page-enter,
+  .glass-card,
+  .glass-btn,
+  .nav-item,
+  .stat-widget,
+  .panel-card,
+  .quick-btn,
+  .toast {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  body.app-body::after {
+    transition: none !important;
+  }
 }
 
 /* ---- Section Header ---- */

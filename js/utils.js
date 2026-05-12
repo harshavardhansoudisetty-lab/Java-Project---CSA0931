@@ -206,6 +206,64 @@ const Store = (() => {
   };
 })();
 
+const PAGE_TRANSITION_MS = 180;
+
+function isInternalPageLink(anchor) {
+  if (!(anchor instanceof HTMLAnchorElement)) return false;
+  if (anchor.target && anchor.target !== '_self') return false;
+  if (anchor.hasAttribute('download')) return false;
+
+  const href = anchor.getAttribute('href') || '';
+  if (!href || href.startsWith('#') || href.startsWith('javascript:')) return false;
+
+  let url;
+  try {
+    url = new URL(anchor.href, window.location.href);
+  } catch {
+    return false;
+  }
+
+  if (url.origin !== window.location.origin) return false;
+  return url.pathname !== window.location.pathname || url.search !== window.location.search || url.hash !== window.location.hash;
+}
+
+function navigateWithTransition(targetUrl) {
+  if (!targetUrl) return;
+
+  const body = document.body;
+  if (!body) {
+    window.location.href = targetUrl;
+    return;
+  }
+
+  if (body.classList.contains('page-leaving')) {
+    window.location.href = targetUrl;
+    return;
+  }
+
+  body.classList.add('page-leaving');
+  window.setTimeout(() => {
+    window.location.href = targetUrl;
+  }, PAGE_TRANSITION_MS);
+}
+
+function setupPageTransitions() {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const anchor = event.target.closest('a');
+    if (!isInternalPageLink(anchor)) return;
+
+    event.preventDefault();
+    navigateWithTransition(anchor.href);
+  }, true);
+
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+  });
+}
+
 // ---- Auth Guard ----
 function checkAuth() {
   if (!Store.isLoggedIn()) {
@@ -215,7 +273,7 @@ function checkAuth() {
 
 function logout() {
   Store.logout();
-  window.location.href = '../index.html';
+  navigateWithTransition('../index.html');
 }
 
 // ---- Sidebar Toggle ----
@@ -416,15 +474,6 @@ function hideModalError() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const isAppPage = document.body.classList.contains('app-body');
-  if (!isAppPage) return;
-
-  checkAuth();
-  startClock();
-  loadUserInfo();
-});
-
 function confirmDelete() {
   if (!deleteTargetId) return;
   const student = Store.getStudentById(deleteTargetId);
@@ -438,6 +487,8 @@ function confirmDelete() {
 
 // ---- Init shared on protected pages only ----
 document.addEventListener('DOMContentLoaded', () => {
+  setupPageTransitions();
+
   const page = window.location.pathname.split('/').pop();
   if (page === 'index.html' || page === '') return;
 
