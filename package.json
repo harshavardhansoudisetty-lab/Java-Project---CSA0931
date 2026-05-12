@@ -1,0 +1,24 @@
+{
+  "name": "educore-student-management",
+  "version": "1.0.0",
+  "description": "Integrated Student Management System with attendance and library management",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8080 -c-1 --cors",
+    "serve": "live-server --port=8080",
+    "dev": "http-server -p 3000"
+  },
+  "keywords": [
+    "student-management",
+    "attendance",
+    "library-system",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
