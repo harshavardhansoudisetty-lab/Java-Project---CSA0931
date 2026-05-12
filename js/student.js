@@ -234,37 +234,6 @@ function exportStudents() {
   showToast('Students exported to CSV!', 'success');
 }
 
-// ---- Modal Helpers ----
-function openModal(id) {
-  document.getElementById(id).classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-function showModalError(msg) {
-  const el = document.getElementById('modalError');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
-function hideModalError() {
-  const el = document.getElementById('modalError');
-  if (el) el.style.display = 'none';
-}
-
-// Close modal on overlay click
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', e => {
-    if (e.target === overlay) {
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  });
-});
-
 // Inject row animation style
 const style = document.createElement('style');
 style.textContent = '@keyframes fadeRow { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }';

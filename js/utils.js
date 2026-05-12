@@ -222,6 +222,13 @@ function logout() {
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
   const main = document.getElementById('mainContent');
+  if (!sidebar || !main) return;
+
+  if (window.innerWidth <= 900) {
+    sidebar.classList.toggle('open');
+    return;
+  }
+
   sidebar.classList.toggle('collapsed');
   main.classList.toggle('expanded');
 }
@@ -229,7 +236,7 @@ function toggleSidebar() {
 // ---- Set Active Nav ----
 function setActive(el) {
   document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
 }
 
 // ---- Toast Notifications ----
@@ -358,6 +365,75 @@ function generateId(prefix, existingIds) {
   let n = existingIds.length + 1;
   while (existingIds.includes(`${prefix}${String(n).padStart(3, '0')}`)) n++;
   return `${prefix}${String(n).padStart(3, '0')}`;
+}
+
+// ---- Modal Functions ----
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+    modal.classList.remove('active');
+  });
+  document.body.style.overflow = 'auto';
+}
+
+// Close modals when clicking outside
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('modal-overlay') && e.target.classList.contains('active')) {
+    e.target.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+});
+
+// ---- Form Helpers ----
+function showModalError(message) {
+  const errorEl = document.getElementById('modalError');
+  if (errorEl) {
+    errorEl.textContent = message;
+    errorEl.style.display = 'block';
+  }
+}
+
+function hideModalError() {
+  const errorEl = document.getElementById('modalError');
+  if (errorEl) {
+    errorEl.style.display = 'none';
+    errorEl.textContent = '';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const isAppPage = document.body.classList.contains('app-body');
+  if (!isAppPage) return;
+
+  checkAuth();
+  startClock();
+  loadUserInfo();
+});
+
+function confirmDelete() {
+  if (!deleteTargetId) return;
+  const student = Store.getStudentById(deleteTargetId);
+  if (student) {
+    Store.deleteStudent(deleteTargetId);
+    showToast(`Student "${student.name}" deleted successfully!`, 'success');
+    closeDeleteModal();
+    loadStudents();
+  }
 }
 
 // ---- Init shared on protected pages only ----
