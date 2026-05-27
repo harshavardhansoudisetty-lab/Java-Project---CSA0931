@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="EduCore — lightweight student management demo (attendance, students, library)" />
+  <title>About — EduCore</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <style>
+    .container{max-width:980px;margin:48px auto;padding:24px;background:rgba(255,255,255,0.85);border-radius:12px}
+    .lead{color:var(--text-muted);margin-top:8px}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+    .feature{padding:12px;border-radius:8px;background:var(--glass-bg)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container" id="main">
+    <h1>About EduCore</h1>
+    <p class="lead">EduCore is a static, client-side demo of a student management interface. It uses LocalStorage for data and includes a dashboard, student directory, attendance, library and reports sections.</p>
+
+    <div class="features">
+      <div class="feature"><strong>Students</strong><div class="lead">Add, edit and manage student records.</div></div>
+      <div class="feature"><strong>Attendance</strong><div class="lead">Mark full-day attendance and review per-student history.</div></div>
+      <div class="feature"><strong>Library</strong><div class="lead">Issue/return books, track availability and overdue fines.</div></div>
+      <div class="feature"><strong>Reports</strong><div class="lead">Export CSVs and view quick analytics.</div></div>
+    </div>
+
+    <p style="margin-top:18px">Run locally via `npm run start` and open <a href="index.html">Login</a>.</p>
+  </div>
+</body>
+</html>

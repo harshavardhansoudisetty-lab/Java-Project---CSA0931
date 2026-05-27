@@ -134,3 +134,20 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('.glass-input').forEach(input => {
   input.addEventListener('focus', () => hideError());
 });
+
+// ---- Demo autofill helpers ----
+function fillDemo(role) {
+  const usernameEl = document.getElementById('username');
+  const passwordEl = document.getElementById('password');
+  if (!usernameEl || !passwordEl) return;
+  usernameEl.value = role === 'admin' ? 'admin' : 'staff';
+  passwordEl.value = role === 'admin' ? 'admin123' : 'staff123';
+  hideError();
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('.demo-fill');
+  if (!el) return;
+  const role = el.getAttribute('data-role') || 'admin';
+  fillDemo(role);
+});

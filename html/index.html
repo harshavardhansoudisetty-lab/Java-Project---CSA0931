@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="EduCore — Login to the student management dashboard (demo)." />
+  <meta name="theme-color" content="#0ea5e9" />
   <title>EduCore — Login</title>
   <link rel="stylesheet" href="../css/global.css"/>
   <link rel="stylesheet" href="../css/login.css"/>
@@ -10,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
 </head>
 <body>
+  <a class="skip-link" href="#loginCard">Skip to login</a>
   <!-- Animated background blobs -->
   <div class="bg-blobs">
     <div class="blob blob1"></div>
@@ -116,7 +119,7 @@
         </button>
 
         <div class="hint-box">
-          <span>Demo: <strong>admin / admin123</strong> &nbsp;|&nbsp; staff / staff123</span>
+          <span>Demo: <strong data-role="admin" class="demo-fill">admin / admin123</strong> &nbsp;|&nbsp; <strong data-role="staff" class="demo-fill">staff / staff123</strong></span>
         </div>
       </div>
     </div>
@@ -125,5 +128,6 @@
   <script src="../particles.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/login.js"></script>
+  <footer style="text-align:center;margin:18px 0;color:var(--text-muted);font-size:14px">Made with ♥ — <a href="about.html">About</a></footer>
 </body>
 </html>

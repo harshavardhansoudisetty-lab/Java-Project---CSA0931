@@ -210,6 +210,47 @@ body.app-body.page-leaving .page-content {
   to { opacity: 1; }
 }
 
+/* ---- Accessibility helpers ---- */
+/* Skip link hidden until keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 99999;
+}
+.skip-link:focus, .skip-link:active {
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: rgba(14,165,233,0.95);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(14,165,233,0.25);
+}
+
+/* Focus-visible outlines for keyboard users */
+:focus-visible {
+  outline: 3px solid rgba(14,165,233,0.25);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Improve contrast for interactive elements when focused */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.12), 0 2px 8px rgba(14,165,233,0.08);
+}
+
+/* Responsive utility tweaks */
+@media (max-width: 480px) {
+  :root { font-size: 14px; }
+}
+
 @keyframes scaleIn {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
